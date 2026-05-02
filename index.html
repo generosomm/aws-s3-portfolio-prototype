@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merwin M. Generoso — Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --slate: #0f172a;
+      --slate-light: #1e293b;
+      --slate-card: #162032;
+      --neon: #38bdf8;
+      --neon-dim: #0ea5e9;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--slate);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ──────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(56,189,248,0.15);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    nav .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--neon);
+      letter-spacing: 0.05em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--neon); }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 5rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56,189,248,0.12) 0%, transparent 70%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 999px;
+      padding: 0.3rem 1rem;
+      font-size: 0.78rem;
+      color: var(--neon);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #ffffff 30%, var(--neon) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--neon);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero .bio {
+      max-width: 640px;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    .hero .bio strong { color: var(--text); }
+
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--neon);
+      color: var(--slate);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(56,189,248,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--neon);
+      border: 1.5px solid rgba(56,189,248,0.5);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--neon);
+      background: rgba(56,189,248,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* ── SECTION COMMON ───────────────────────────────────── */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--neon);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── PROJECT CARDS ────────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--slate-card);
+      border: 1px solid rgba(56,189,248,0.12);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56,189,248,0.45);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(56,189,248,0.15);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(56,189,248,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-tag {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(56,189,248,0.1);
+      color: var(--neon);
+      border: 1px solid rgba(56,189,248,0.2);
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .tech-pill {
+      background: rgba(30,41,59,0.9);
+      border: 1px solid rgba(56,189,248,0.15);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* ── DIVIDER ──────────────────────────────────────────── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(56,189,248,0.2), transparent);
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    footer {
+      margin-top: auto;
+      background: var(--slate-light);
+      border-top: 1px solid rgba(56,189,248,0.1);
+      padding: 1.75rem 2rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    footer span { color: var(--neon); font-weight: 600; }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 640px) {
+      nav ul { gap: 1.2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">MMG</div>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Open to Opportunities</div>
+    <h1>Merwin M. Generoso</h1>
+    <p class="subtitle">Full-Stack Developer &amp; Professional Video Editor</p>
+    <p class="bio">
+      Based in <strong>Santo Tomas, Batangas</strong>, I bridge the gap between robust engineering and
+      compelling storytelling. With hands-on expertise in <strong>scalable backend architectures</strong>
+      and <strong>high-retention media production</strong>, I build systems that perform and content
+      that captivates — from government-grade web platforms to algorithm-optimized video.
+    </p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="mailto:merwin@example.com" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">// Featured Work</p>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-desc">
+      A selection of capstone, professional, and personal projects that demonstrate my range
+      across software engineering, IoT, and media production.
+    </p>
+
+    <div class="projects-grid">
+
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="card-icon">🗂️</div>
+        <span class="card-tag">Capstone · Full-Stack</span>
+        <h3>Document Tracking &amp; Analytics System</h3>
+        <p>
+          A web-based platform built for local government use, enabling end-to-end document
+          routing, status monitoring, and data-driven analytics. Designed to replace
+          paper-based workflows with a secure, auditable digital pipeline that improves
+          accountability and processing speed.
+        </p>
+        <div class="tech-stack">
+          <span class="tech-pill">Node.js</span>
+          <span class="tech-pill">MySQL</span>
+          <span class="tech-pill">Express</span>
+          <span class="tech-pill">REST API</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <span class="card-tag">Professional · Media</span>
+        <h3>Block Blast Creator Collaboration</h3>
+        <p>
+          Professional video editing and content creation for the Block Blast gaming niche.
+          Focused on producing high-retention, algorithm-optimized media — crafting pacing,
+          hooks, and visual rhythm that maximize watch time and audience growth across
+          short-form and long-form platforms.
+        </p>
+        <div class="tech-stack">
+          <span class="tech-pill">Video Editing</span>
+          <span class="tech-pill">Content Strategy</span>
+          <span class="tech-pill">Retention Optimization</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <span class="card-tag">Hardware · IoT</span>
+        <h3>IoT Smart Systems</h3>
+        <p>
+          Hardware and software integration project leveraging NodeMCU microcontrollers and
+          Firebase Realtime Database to build responsive smart-environment solutions. Includes
+          sensor data collection, real-time dashboards, and remote device control over Wi-Fi —
+          demonstrating end-to-end IoT pipeline design.
+        </p>
+        <div class="tech-stack">
+          <span class="tech-pill">NodeMCU</span>
+          <span class="tech-pill">Firebase</span>
+          <span class="tech-pill">C++</span>
+          <span class="tech-pill">IoT</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact" style="text-align:center; padding:4rem 2rem;">
+    <p class="section-label">// Let's Connect</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <p style="color:var(--text-muted); max-width:480px; margin:0.75rem auto 2rem; line-height:1.7;">
+      Whether you have a project in mind, a collaboration opportunity, or just want to say hello —
+      my inbox is always open.
+    </p>
+    <a href="mailto:merwin@example.com" class="btn btn-primary">Send a Message</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    This static website is hosted on S3. Student Name: <span>Merwin M. Generoso</span> BSIT231A
+  </footer>
+
+</body>
+</html>
