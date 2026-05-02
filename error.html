@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - System Error | Merwin M. Generoso</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --slate: #0f172a;
+      --slate-light: #1e293b;
+      --neon: #38bdf8;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--slate);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background-image:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(56,189,248,0.1) 0%, transparent 70%),
+        linear-gradient(180deg, var(--slate) 0%, #0c1526 100%);
+    }
+
+    .error-code {
+      font-size: clamp(6rem, 20vw, 12rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, var(--neon) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.25rem;
+      position: relative;
+    }
+
+    .error-code::after {
+      content: '404';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(56,189,248,0.08) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: blur(24px);
+      z-index: -1;
+    }
+
+    .glitch-bar {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+      margin: 1rem auto 1.5rem;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    h1 .accent { color: var(--neon); }
+
+    p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 440px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn-home {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--neon);
+      color: var(--slate);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-home:hover {
+      background: #7dd3fc;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(56,189,248,0.4);
+    }
+
+    .footer-note {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(148,163,184,0.45);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="error-code">404</div>
+  <div class="glitch-bar"></div>
+
+  <h1><span class="accent">404</span> - System Error</h1>
+
+  <p>
+    The page you're looking for doesn't exist or has been moved to a different sector.
+    Don't worry — we can get you back on track.
+  </p>
+
+  <a href="index.html" class="btn-home">Initialize Re-routing to Home</a>
+
+  <div class="footer-note">Merwin M. Generoso · BSIT231A · Hosted on AWS S3</div>
+
+</body>
+</html>
